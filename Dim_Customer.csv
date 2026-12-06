@@ -1,0 +1,60 @@
+﻿CustomerKey;Gender;Married;Dependents;Education;Self_Employed
+60;Female;No;0;Graduate;No
+61;Female;No;0;Graduate;Yes
+62;Female;No;0;Not Graduate;No
+63;Female;No;0;Not Graduate;Yes
+64;Female;No;1;Graduate;No
+65;Female;No;1;Graduate;Yes
+66;Female;No;1;Not Graduate;No
+67;Female;No;1;Not Graduate;Yes
+68;Female;No;2;Graduate;No
+69;Female;No;3+;Graduate;No
+70;Female;No;Unknown;Graduate;No
+71;Female;Yes;0;Graduate;No
+72;Female;Yes;0;Graduate;Yes
+73;Female;Yes;0;Not Graduate;No
+74;Female;Yes;0;Not Graduate;Yes
+75;Female;Yes;1;Graduate;No
+76;Female;Yes;1;Graduate;Yes
+77;Female;Yes;2;Graduate;No
+78;Female;Yes;2;Not Graduate;No
+79;Male;No;0;Graduate;No
+80;Male;No;0;Graduate;Yes
+81;Male;No;0;Not Graduate;No
+82;Male;No;0;Not Graduate;Yes
+83;Male;No;1;Graduate;No
+84;Male;No;1;Graduate;Yes
+85;Male;No;1;Not Graduate;No
+86;Male;No;1;Not Graduate;Yes
+87;Male;No;2;Graduate;No
+88;Male;No;3+;Graduate;No
+89;Male;No;3+;Not Graduate;No
+90;Male;No;Unknown;Graduate;No
+91;Male;Unknown;Unknown;Graduate;No
+92;Male;Yes;0;Graduate;No
+93;Male;Yes;0;Graduate;Yes
+94;Male;Yes;0;Not Graduate;No
+95;Male;Yes;0;Not Graduate;Yes
+96;Male;Yes;1;Graduate;No
+97;Male;Yes;1;Graduate;Yes
+98;Male;Yes;1;Not Graduate;No
+99;Male;Yes;2;Graduate;No
+100;Male;Yes;2;Graduate;Yes
+101;Male;Yes;2;Not Graduate;No
+102;Male;Yes;2;Not Graduate;Yes
+103;Male;Yes;3+;Graduate;No
+104;Male;Yes;3+;Graduate;Yes
+105;Male;Yes;3+;Not Graduate;No
+106;Male;Yes;3+;Not Graduate;Yes
+107;Male;Yes;Unknown;Graduate;No
+108;Male;Yes;Unknown;Graduate;Yes
+109;Male;Yes;Unknown;Not Graduate;No
+110;Male;Yes;Unknown;Not Graduate;Yes
+111;Unknown;No;0;Graduate;No
+112;Unknown;No;3+;Graduate;Yes
+113;Unknown;Yes;0;Graduate;No
+114;Unknown;Yes;0;Graduate;Yes
+115;Unknown;Yes;1;Graduate;Yes
+116;Unknown;Yes;2;Graduate;No
+117;Unknown;Yes;2;Not Graduate;No
+118;Unknown;Yes;3+;Graduate;No
