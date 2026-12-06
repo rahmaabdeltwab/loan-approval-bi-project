@@ -1,0 +1,143 @@
+Loan_DB
+
+select *from stg_Loans;
+
+SELECT
+    SUM(CASE WHEN Loan_ID IS NULL THEN 1 ELSE 0 END) AS Loan_ID_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Loan_ID)) = '' THEN 1 ELSE 0 END) AS Loan_ID_Empty,
+
+    SUM(CASE WHEN Gender IS NULL THEN 1 ELSE 0 END) AS Gender_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Gender)) = '' THEN 1 ELSE 0 END) AS Gender_Empty,
+
+    SUM(CASE WHEN Married IS NULL THEN 1 ELSE 0 END) AS Married_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Married)) = '' THEN 1 ELSE 0 END) AS Married_Empty,
+
+    SUM(CASE WHEN Dependents IS NULL THEN 1 ELSE 0 END) AS Dependents_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Dependents)) = '' THEN 1 ELSE 0 END) AS Dependents_Empty,
+
+    SUM(CASE WHEN Education IS NULL THEN 1 ELSE 0 END) AS Education_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Education)) = '' THEN 1 ELSE 0 END) AS Education_Empty,
+
+    SUM(CASE WHEN Self_Employed IS NULL THEN 1 ELSE 0 END) AS Self_Employed_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Self_Employed)) = '' THEN 1 ELSE 0 END) AS Self_Employed_Empty,
+
+    SUM(CASE WHEN ApplicantIncome IS NULL THEN 1 ELSE 0 END) AS ApplicantIncome_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(ApplicantIncome)) = '' THEN 1 ELSE 0 END) AS ApplicantIncome_Empty,
+
+    SUM(CASE WHEN CoapplicantIncome IS NULL THEN 1 ELSE 0 END) AS CoapplicantIncome_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(CoapplicantIncome)) = '' THEN 1 ELSE 0 END) AS CoapplicantIncome_Empty,
+
+    SUM(CASE WHEN LoanAmount IS NULL THEN 1 ELSE 0 END) AS LoanAmount_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(LoanAmount)) = '' THEN 1 ELSE 0 END) AS LoanAmount_Empty,
+
+    SUM(CASE WHEN Loan_Amount_Term IS NULL THEN 1 ELSE 0 END) AS Loan_Amount_Term_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Loan_Amount_Term)) = '' THEN 1 ELSE 0 END) AS Loan_Amount_Term_Empty,
+
+    SUM(CASE WHEN Credit_History IS NULL THEN 1 ELSE 0 END) AS Credit_History_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Credit_History)) = '' THEN 1 ELSE 0 END) AS Credit_History_Empty,
+
+    SUM(CASE WHEN Property_Area IS NULL THEN 1 ELSE 0 END) AS Property_Area_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Property_Area)) = '' THEN 1 ELSE 0 END) AS Property_Area_Empty,
+
+    SUM(CASE WHEN Loan_Status IS NULL THEN 1 ELSE 0 END) AS Loan_Status_Null,
+    SUM(CASE WHEN LTRIM(RTRIM(Loan_Status)) = '' THEN 1 ELSE 0 END) AS Loan_Status_Empty
+
+FROM stg_Loans;
+
+SELECT Loan_Amount_Term, COUNT(*) AS cnt
+FROM stg_Loans
+WHERE Loan_Amount_Term IS NOT NULL
+  AND LTRIM(RTRIM(Loan_Amount_Term)) <> ''
+GROUP BY Loan_Amount_Term
+ORDER BY cnt DESC;
+
+SELECT DISTINCT Dependents
+FROM stg_Loans
+ORDER BY Dependents;
+
+SELECT DISTINCT Loan_ID
+FROM stg_Loans
+ORDER BY Loan_ID;
+
+SELECT DISTINCT Gender
+FROM stg_Loans
+ORDER BY Gender;
+
+SELECT DISTINCT Married
+FROM stg_Loans
+ORDER BY Married;
+
+SELECT DISTINCT Education
+FROM stg_Loans
+ORDER BY Education;
+
+SELECT DISTINCT Self_Employed
+FROM stg_Loans
+ORDER BY Self_Employed;
+
+SELECT DISTINCT ApplicantIncome
+FROM stg_Loans
+ORDER BY ApplicantIncome;
+
+SELECT DISTINCT CoapplicantIncome
+FROM stg_Loans
+ORDER BY CoapplicantIncome;
+
+SELECT DISTINCT LoanAmount
+FROM stg_Loans
+ORDER BY LoanAmount;
+
+
+SELECT DISTINCT Credit_History
+FROM stg_Loans
+ORDER BY Credit_History;
+
+SELECT DISTINCT Property_Area
+FROM stg_Loans
+ORDER BY Property_Area;
+
+SELECT DISTINCT Loan_Status
+FROM stg_Loans
+ORDER BY Loan_Status;
+
+SELECT
+    Dependents,
+    COUNT(*) AS Count_Dependents
+FROM stg_Loans
+GROUP BY Dependents
+ORDER BY Count_Dependents DESC;
+
+
+
+
+SELECT COUNT(*)
+FROM Fact_Loans; 
+
+
+SELECT TOP 20
+    f.Loan_ID,
+    dc.Gender,
+    dc.Married,
+    dch.Credit_History,
+    dp.Property_Area,
+    f.LoanAmount
+FROM Fact_Loans f
+
+INNER JOIN Dim_Customer dc
+    ON f.CustomerKey = dc.CustomerKey
+
+INNER JOIN Dim_CreditHistory dch
+    ON f.CreditHistoryKey = dch.CreditHistoryKey
+
+INNER JOIN Dim_Property dp
+    ON f.PropertyKey = dp.PropertyKey;
+
+
+    SELECT COUNT(*) FROM Fact_Loans;
+    SELECT COUNT(*) FROM Clean_Loans;
+    SELECT * FROM Fact_Loans
+WHERE CustomerKey IS NULL
+   OR CreditHistoryKey IS NULL
+   OR PropertyKey IS NULL;
+
+
